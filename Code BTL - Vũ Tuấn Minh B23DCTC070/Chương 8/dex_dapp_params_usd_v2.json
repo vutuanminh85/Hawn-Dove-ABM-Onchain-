@@ -1,0 +1,46 @@
+{
+  "source": "DefiLlama Public API (Independent V & C in Real USD)",
+  "sample_size": 100,
+  "token_symbol": "mUSDC",
+  "token_decimals": 6,
+  "equilibrium_check": {
+    "p_star_theoretical": 0.1536,
+    "p_observed_hawk": 0.45,
+    "gap_obs_minus_star": 0.2964,
+    "market_regime": "QUA_NONG (p_observed > p* ly thuyet: dang dot tro gia vuot muc can bang)",
+    "stationarity_180d": {
+      "n_days": 180,
+      "mean_fee_rate_bps": 88.24,
+      "sd_fee_rate_bps": 16.58,
+      "adf_stat": -3.109,
+      "adf_pvalue": 0.0259,
+      "kpss_stat": 0.3447,
+      "kpss_pvalue": 0.1,
+      "is_stationary_5pct": true
+    }
+  },
+  "usd_values": {
+    "V_daily_fees_usd": 3052.73,
+    "C_direct_conflict_cost_usd": 19869.37,
+    "u_HH_usd": -8408.32,
+    "u_HD_usd": 3052.73,
+    "u_DH_usd": 0.0,
+    "u_DD_usd": 1526.37,
+    "tier_initial_capital_usd": {
+      "Small_Bottom25": 39738.75,
+      "Mid_50": 63278.11,
+      "Large_Top25": 658315.06
+    }
+  },
+  "solidity_constructor_args": {
+    "V_units": 3052733333,
+    "C_units": 19869374500,
+    "u_HH_units": -8408320583,
+    "u_HD_units": 3052733333,
+    "u_DH_units": 0,
+    "u_DD_units": 1526366667,
+    "k0_small_units": 39738749000,
+    "k0_mid_units": 63278109253,
+    "k0_large_units": 658315057716
+  }
+}

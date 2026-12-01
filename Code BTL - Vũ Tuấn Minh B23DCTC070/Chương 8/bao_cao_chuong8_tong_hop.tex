@@ -1,0 +1,306 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{margin=2.2cm}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{\textbf{Tài liệu Tổng hợp Cơ chế và Kết quả Thực nghiệm Chương 8}\\
+\large Mô hình Chiến tranh Giá Hawk--Dove trên Thị trường Sàn Giao dịch Phi tập trung (DEX)\\
+từ Dữ liệu Thực nghiệm DefiLlama đến Ứng dụng Phi tập trung (DApp) trên Base Sepolia}
+\author{Tổng hợp dữ liệu kỹ thuật và log thực thi hệ thống}
+\date{29/11/2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Tổng quan Kiến trúc Hệ thống 4 Tầng}
+% ==============================================================================
+Hệ thống thực nghiệm Chương 8 kết nối khép kín giữa phân tích dữ liệu tài chính phi tập trung (DeFi) thực tế, mô phỏng đa tác tử (ABM) và triển khai hợp đồng thông minh (Smart Contract) trên mạng thử nghiệm lớp 2 \textbf{Base Sepolia} (\texttt{chainId: 84532}):
+
+\begin{enumerate}
+    \item \textbf{Tầng 1 -- Thu thập và Hiệu chỉnh Dữ liệu Thực nghiệm (Off-chain ETL):}
+    \begin{itemize}
+        \item \texttt{etl\_dex\_defillama\_usd.py}: Trích xuất dữ liệu $N = 100$ sàn DEX từ DefiLlama API theo phương pháp quy đổi USD thật (giả định $p_{\text{obs}} = p^*$).
+        \item \texttt{etl\_dex\_defillama\_v2.py}: Đo lường độc lập thặng dư $V$ và chi phí xung đột trực tiếp $C_{\text{direct}}$ từ dữ liệu on-chain (không ép $p_{\text{obs}} = p^*$), kèm kiểm định tính dừng chuỗi tỷ lệ phí thị trường 180 ngày (ADF \& KPSS).
+        \item Đầu ra: \texttt{Data\_DEX\_RealUSD\_Clean.xlsx}, \texttt{dex\_dapp\_params\_usd.json}, \texttt{Data\_DEX\_Independent\_VC.xlsx}, và \texttt{dex\_dapp\_params\_usd\_v2.json}.
+    \end{itemize}
+
+    \item \textbf{Tầng 2 -- Mô phỏng Không gian Tác tử Quy mô Lớn (ABM):}
+    \begin{itemize}
+        \item \texttt{run\_mesa\_dex.py}: Mô phỏng 100 sàn DEX trên lưới Torus $10 \times 10$ (8 lân cận Moore), chạy 30 lần $\times$ 200 bước (burn-in 100 bước) với hai tốc độ học $\lambda \in \{0.50, 1.00\}$, tỷ lệ đột biến $\mu = 0.01$ và cơ chế thay thế phá sản Bootstrap từ nhóm \texttt{Small\_Bottom25}.
+        \item Đầu ra: \texttt{dex\_mesa\_summary.xlsx}.
+    \end{itemize}
+
+    \item \textbf{Tầng 3 -- Hợp đồng Thông minh (Smart Contracts trong \texttt{Dapp/}):}
+    \begin{itemize}
+        \item \texttt{contracts/MockUSDC.sol}: Token ERC-20 thử nghiệm (\texttt{mUSDC}, \texttt{decimals = 6}).
+        \item \texttt{contracts/HawkDoveArena.sol}: Hợp đồng đấu trường lưới Torus $3 \times 3$ (9 ô, 8 hàng xóm Moore) thực thi giao thức Commit--Reveal, hạch toán vốn có dấu \texttt{int256}, phát hiện phá sản và rút vốn an toàn.
+        \item Kiểm thử & Triển khai: \texttt{test/HawkDoveArena.test.js}, \texttt{test/HawkDoveArena.t.sol}, \texttt{scripts/deploy.js}, \texttt{script/Deploy.s.sol}.
+    \end{itemize}
+
+    \item \textbf{Tầng 4 -- Lớp Tương tác Tác tử Tự động & Giao diện Web3:}
+    \begin{itemize}
+        \item \texttt{bot\_service/bot\_runner.py}: Dịch vụ Python (\texttt{web3.py 7.16.0}) quản lý tối đa 8 ví Bot AI lấp đầy lưới $3 \times 3$, tự cấp gas/mUSDC, ra quyết định theo luật bắt chước Moore, tự động reveal, chốt vòng \texttt{settleRound()} và xuất log thực nghiệm ra \texttt{deployments/round\_logs.json}.
+        \item \texttt{frontend/}: Ứng dụng Next.js 14 (App Router) + TailwindCSS + \texttt{ethers v6}, kết nối MetaMask trực tiếp tới Base Sepolia, đọc ABI từ \texttt{artifacts/contracts/}.
+    \end{itemize}
+\end{enumerate}
+
+% ==============================================================================
+\section{Output Giai đoạn 1: Dữ liệu Thực nghiệm DefiLlama (USD thật)}
+% ==============================================================================
+
+\subsection{So sánh kết quả hiệu chỉnh giữa Cách 2 chuẩn (\texttt{v1}) và Đo độc lập $V, C$ (\texttt{v2})}
+
+\begin{table}[h!]
+\centering
+\caption{Tham số hiệu chỉnh từ $N = 100$ sàn DEX thực tế trên DefiLlama API}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Chỉ số (Metric)} & \textbf{Cách 2 (\texttt{etl\_dex\_defillama\_usd.py})} & \textbf{Đo độc lập $V, C$ (\texttt{v2})} \\
+\midrule
+Cỡ mẫu $N$ (sàn DEX, TVL $\ge \$100{,}000$) & 100 & 100 \\
+$p_{\text{observed}}$ (tỷ lệ Diều hâu thực tế) & 0.4500 (45.00\%) & 0.4500 (45.00\%) \\
+$p^*$ lý thuyết ($V / C$) & 0.4500 (giả định $p_{\text{obs}} = p^*$) & \textbf{0.1536 (15.36\%)} \\
+Độ lệch cân bằng ($p_{\text{obs}} - p^*$) & 0.0000 & \textbf{+0.2964 (+29.64 điểm \%)} \\
+Thặng dư $V$ (Trung vị phí/ngày) & \$3,052.73 & \$3,052.73 \\
+Chi phí xung đột $C$ (USD/ngày) & \$6,783.85 & \textbf{\$19,869.37} \\
+Lợi ích $u(H, H) = (V - C)/2$ & -\$1,865.56 & \textbf{-\$8,408.32} \\
+Lợi ích $u(H, D) = V$ & +\$3,052.73 & +\$3,052.73 \\
+Lợi ích $u(D, H)$ & \$0.00 & \$0.00 \\
+Lợi ích $u(D, D) = V/2$ & +\$1,526.37 & +\$1,526.37 \\
+Đệm vốn DApp nhóm \texttt{Small\_Bottom25} & \$20,530.60 & \$39,738.75 \\
+Đệm vốn DApp nhóm \texttt{Mid\_50} & \$63,285.85 & \$63,278.11 \\
+Đệm vốn DApp nhóm \texttt{Large\_Top25} & \$656,854.06 & \$658,315.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Nhận định chế độ thị trường (\texttt{Market\_Regime\_Assessment}):}
+\begin{quote}
+\texttt{QUA\_NONG (p\_observed > p* ly thuyet: dang dot tro gia vuot muc can bang)}.\\
+Tỷ lệ cạnh tranh bằng phá giá phí / hoàn 100\% phí cho LP thực tế ($45.00\%$) cao hơn gần 3 lần mức cân bằng Nash hỗn hợp lý thuyết ($p^* = 15.36\%$) với tỷ lệ chi phí xung đột $C/V = 6.51\times$.
+\end{quote}
+
+\subsection{Kiểm định tính dừng chuỗi tỷ lệ phí thị trường DEX trong 180 ngày}
+Từ \texttt{etl\_dex\_defillama\_v2.py} (\texttt{dex\_dapp\_params\_usd\_v2.json}):
+\begin{itemize}
+    \item Số quan sát: \texttt{n\_days = 180} ngày.
+    \item Tỷ lệ phí trung bình toàn thị trường: \texttt{mean\_fee\_rate\_bps = 88.24} bps ($\approx 0.88\%$), độ lệch chuẩn \texttt{sd\_fee\_rate\_bps = 16.58} bps.
+    \item Kiểm định Augmented Dickey--Fuller (ADF): \texttt{adf\_stat = -3.109}, \texttt{adf\_pvalue = 0.0259} ($< 0.05 \Rightarrow$ bác bỏ giả thuyết có nghiệm đơn vị, chuỗi \textbf{dừng ở mức ý nghĩa 5\%}).
+    \item Kiểm định KPSS: \texttt{kpss\_stat = 0.3447}, \texttt{kpss\_pvalue = 0.1} (ghi chú \texttt{InterpolationWarning}: thống kê nằm ngoài ngưỡng bảng tra, $p$-value thực tế $> 0.10 \Rightarrow$ không bác bỏ tính dừng).
+\end{itemize}
+
+\subsection{Bộ tham số nguyên nạp trực tiếp vào Smart Contract (\texttt{mUSDC}, 6 decimals)}
+Mỗi đơn vị USD được nhân với $10^6$ (\texttt{MUSDC\_DECIMALS = 6}) trong \texttt{solidity\_constructor\_args}:
+\begin{itemize}
+    \item \texttt{vUnits = 3052733333}, \texttt{cUnits = 19869374500}
+    \item \texttt{uHHUnits = -8408320583}, \texttt{uHDUnits = 3052733333}, \texttt{uDHUnits = 0}, \texttt{uDDUnits = 1526366667}
+    \item \texttt{k0Small = 39738749000}, \texttt{k0Mid = 63278109253}, \texttt{k0Large = 658315057716}
+\end{itemize}
+
+% ==============================================================================
+\section{Output Giai đoạn 2: Kết quả Mô phỏng Không gian Mesa ($N = 100$)}
+% ==============================================================================
+Chạy từ \texttt{run\_mesa\_dex.py} trên lưới Torus $10 \times 10$ (30 lần chạy độc lập $\times$ 200 bước, lấy trung bình pha ổn định $t = 101..200$, $\mu = 0.01$):
+
+\begin{table}[h!]
+\centering
+\caption{Tổng hợp kết quả mô phỏng không gian Mesa trên dữ liệu DEX thật}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{DEX Baseline ($\lambda = 0.50$)} & \textbf{DEX Fast-Learning ($\lambda = 1.00$)} \\
+\midrule
+$p_{\text{Mesa\_DEX}}$ ($t = 101..200$) & $33.15\% \pm 1.08\%$ & $31.46\% \pm 1.84\%$ \\
+Chênh lệch vs $p^*$ ($15.36\%$) & $+17.79$ điểm \% & $+16.10$ điểm \% \\
+Kiểm định $t$ một mẫu vs $p^*$ & $t = 90.07$ ($p = 4.654 \times 10^{-37}$) & $t = 47.97$ ($p = 3.53 \times 10^{-29}$) \\
+Chênh lệch vs $p_{\text{obs}}$ ($45.00\%$) & $-11.85$ điểm \% & $-13.54$ điểm \% \\
+Lợi nhuận TB / ngày & \$174.00 & -\$257.61 \\
+Tổn thất phúc lợi (so với \$1,526.37) & 88.60\% & 116.88\% \\
+Phá sản TB / run (Tổng) & \textbf{2.17} & \textbf{95.63} \\
+\quad -- Nhóm Nhỏ (\texttt{Small\_Bottom25}) & 1.50 & 70.73 \\
+\quad -- Nhóm Vừa (\texttt{Mid\_50}) & 0.67 & 24.33 \\
+\quad -- Nhóm Lớn (\texttt{Large\_Top25}) & 0.00 & 0.57 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Ý nghĩa kinh tế từ mô phỏng Mesa:} Khi tốc độ bắt chước tăng từ $\lambda = 0.50$ lên $\lambda = 1.00$, các sàn DEX phản ứng quá nhanh trước lợi nhuận tức thời của Diều hâu, đẩy lợi nhuận trung bình xuống mức âm (-\$257.61/ngày, tổn thất phúc lợi 116.88\%) và làm số ca phá sản tăng vọt từ 2.17 lên 95.63 ca/run, tập trung chủ yếu ở nhóm vốn nhỏ.
+
+% ==============================================================================
+\section{Cơ chế Hoạt động Chi tiết của Smart Contract \& Ứng dụng}
+% ==============================================================================
+
+\subsection{Hợp đồng Token \texttt{MockUSDC.sol}}
+\begin{itemize}
+    \item Kế thừa chuẩn OpenZeppelin \texttt{ERC20}, tên \texttt{"Mock USD Coin (DEX Research)"}, ký hiệu \texttt{mUSDC}, ghi đè \texttt{decimals() = 6}.
+    \item Cung cấp hàm faucet công khai \texttt{mint(address to, uint256 amount)} để cấp vốn thử nghiệm cho ví nghiên cứu và 8 Bot AI.
+\end{itemize}
+
+\subsection{Hợp đồng Đấu trường \texttt{HawkDoveArena.sol}}
+Kế thừa \texttt{Ownable} và \texttt{ReentrancyGuard}, dùng \texttt{SafeERC20} cho \texttt{IERC20}. Lưới không gian là Torus $3 \times 3$ gồm 9 ô (\texttt{slotId} $\in \{0..8\}$); hàm \texttt{getMooreNeighbors(slotId)} trả về đúng 8 lân cận Moore xung quanh theo tọa độ vòng $(r + dr \bmod 3, c + dc \bmod 3)$.
+
+\subsubsection*{1. Vòng đời 3 pha (\texttt{COMMIT} $\rightarrow$ \texttt{REVEAL} $\rightarrow$ \texttt{SETTLED})}
+\begin{itemize}
+    \item Khởi tạo ở \texttt{round = 1}, \texttt{phase = Phase.COMMIT}, \texttt{commitDuration = 120} giây, \texttt{revealDuration = 120} giây (\texttt{owner} có thể điều chỉnh qua \texttt{updateDurations}).
+    \item Hàm \texttt{currentPhase()} tự động chuyển từ \texttt{COMMIT (0)} sang \texttt{REVEAL (1)} ngay khi \texttt{block.timestamp > commitDeadline} mà không cần giao dịch kích hoạt trung gian.
+    \item \textbf{Pha \texttt{COMMIT} (\texttt{commitStrategy(slotId, commitHash)}):} Chỉ chủ ô chưa phá sản mới được gửi mã băm trong thời hạn \texttt{commitDeadline}:
+    \[
+        \text{commitHash} = \text{keccak256}(\text{abi.encodePacked}(\text{strategy}, \text{salt}, \text{msg.sender}, \text{round}))
+    \]
+    trong đó \texttt{strategy} $\in \{0 \text{ (DOVE)}, 1 \text{ (HAWK)}\}$ và \texttt{salt} là chuỗi ngẫu nhiên 32 bytes. Cơ chế này chống \textit{front-running} qua mempool và chống \textit{replay} giữa các vòng hoặc giữa các địa chỉ ví khác nhau.
+    \item \textbf{Pha \texttt{REVEAL} (\texttt{revealStrategy(slotId, strategy, salt)}):} Trong khoảng $\texttt{commitDeadline} < \texttt{block.timestamp} \le \texttt{revealDeadline}$, người chơi gửi lại $(\text{strategy}, \text{salt})$. Hợp đồng tự băm lại và đối chiếu; nếu không khớp sẽ revert \texttt{HashMismatch()}.
+    \item \textbf{Chốt vòng (\texttt{settleRound()}):} Gọi được khi $\texttt{block.timestamp} > \texttt{revealDeadline}$. Hợp đồng đặt tạm \texttt{phase = Phase.SETTLED}, tính toán payoff cho các ô đã commit, cập nhật vốn, kiểm tra phá sản, phát sự kiện \texttt{RoundSettled}, rồi tự động tăng \texttt{round++} và mở pha \texttt{COMMIT} mới.
+\end{itemize}
+
+\subsubsection*{2. Cơ chế Trừ tiền, Cộng tiền và Phá sản}
+\begin{enumerate}
+    \item \textbf{Nạp quỹ dự phòng (\texttt{fundRewardPool}):} Do trò chơi Hawk--Dove không có tổng bằng 0 (khi các sàn hợp tác \texttt{DOVE} đều sinh lãi $+u_{DD}$), script triển khai đã nạp sẵn \texttt{1,000,000 mUSDC} làm dự phòng thanh khoản chi trả lãi.
+    \item \textbf{Ký quỹ vào ô (\texttt{joinSlot(slotId, tier)}):} Trừ \texttt{mUSDC} thật từ ví người chơi qua \texttt{safeTransferFrom} với mức $K_0$ tương ứng của \texttt{SMALL / MID / LARGE}, lưu sổ cái nội bộ \texttt{s.capital = int256(k0)}.
+    \item \textbf{Hạch toán từng vòng trong \texttt{settleRound()}:} Không chuyển ERC-20 ở từng vòng để tối ưu gas, mà cộng/trừ trực tiếp lên biến có dấu \texttt{int256 capital}:
+    \begin{itemize}
+        \item Với ô \textbf{đã reveal}: xét $n_{\text{act}}$ hàng xóm Moore đang tham gia vòng ($0 \le n_{\text{act}} \le 8$). Nếu $n_{\text{act}} > 0$:
+        \[
+            \text{payoff}_i =
+            \begin{cases}
+                \left\lfloor \dfrac{n_H \cdot u_{HH} + n_D \cdot u_{HD}}{n_{\text{act}}} \right\rfloor & \text{nếu chọn HAWK (1)}, \\[8pt]
+                \left\lfloor \dfrac{n_H \cdot u_{DH} + n_D \cdot u_{DD}}{n_{\text{act}}} \right\rfloor & \text{nếu chọn DOVE (0)}.
+            \end{cases}
+        \]
+        \item Với ô \textbf{đã commit nhưng quá hạn không reveal}: bị phạt trực tiếp $\text{payoff}_i = u_{HH} = -\$8{,}408.32$ và được tính là \texttt{HAWK} đối với các hàng xóm khác.
+        \item Với ô \textbf{không commit trong vòng}: không tham gia tính payoff vòng đó (\texttt{capital} giữ nguyên).
+    \end{itemize}
+    \item \textbf{Phá sản (\texttt{FirmBankrupt}):} Sau khi cập nhật \texttt{s.capital += roundPayoffs[i]}, nếu \texttt{s.capital <= 0}, ô bị đánh dấu \texttt{s.bankrupt = true}, phát sự kiện \texttt{FirmBankrupt(round, slotId, player, finalCapital)} và bị khóa vĩnh viễn.
+    \item \textbf{Rút vốn (\texttt{withdrawCapital(slotId)}):} Chủ ô còn trụ lại (\texttt{!bankrupt}, \texttt{capital > 0}) và chưa commit ở vòng hiện tại có thể rút toàn bộ \texttt{uint256(s.capital)} \texttt{mUSDC} về ví, giải phóng ô và phát \texttt{CapitalWithdrawn}.
+\end{enumerate}
+
+\subsection{Cơ chế Bot AI (\texttt{bot\_service/bot\_runner.py}) và Giao diện Web3 (\texttt{frontend/})}
+\begin{itemize}
+    \item \textbf{Quản lý ví & Cấp vốn:} Tự tạo 8 ví Bot AI (\texttt{bot\_wallets.json}: 2 \texttt{SMALL}, 4 \texttt{MID}, 2 \texttt{LARGE}), chừa \texttt{Slot \#0} ưu tiên cho người chơi thật và lấp \texttt{Slot \#1..\#8}. Tự cấp tối đa \texttt{0.003 ETH} gas (sử dụng \texttt{estimate\_gas * 1.2} tương thích tài khoản EIP-7702 Smart Account) và \texttt{mint} đủ \texttt{mUSDC} theo Tier.
+    \item \textbf{Luật ra quyết định của Bot:} Vòng 1 chọn Hawk với xác suất $0.45$; từ vòng 2 trở đi, với $\mu = 0.01$ đột biến ngẫu nhiên, với $\lambda = 0.50$ bắt chước chiến lược của hàng xóm Moore có payoff vòng trước cao hơn mình.
+    \item \textbf{Lưu trữ bí mật & Ghi log:} Lưu $(strategy, salt)$ vào \texttt{bot\_secrets.json} trước khi broadcast \texttt{commitStrategy}; ở giao diện Web3 lưu tương tự vào \texttt{localStorage}. Sau khi \texttt{settleRound()}, bot ghi toàn bộ kết quả vòng, Tx Hash và số dư 9 ô vào \texttt{deployments/round\_logs.json}.
+\end{itemize}
+
+% ==============================================================================
+\section{Output Giai đoạn 3: Kết quả Unit Test & Báo cáo Gas}
+% ==============================================================================
+Chạy bằng Hardhat 2.19.5 (\texttt{Solc 0.8.24}, Optimizer \texttt{runs = 200}) trên bộ test \texttt{test/HawkDoveArena.test.js}: \textbf{9/9 test cases PASS (0 failing)}:
+\begin{enumerate}
+    \item \texttt{initializes calibrated DefiLlama USD parameters and MockUSDC metadata}
+    \item \texttt{allows joinSlot and rejects joining an occupied slot}
+    \item \texttt{completes valid commit-reveal lifecycle}
+    \item \texttt{rejects wrong salt, wrong strategy, and cross-round replay}
+    \item \texttt{penalizes committed-but-unrevealed players with uHHUnits on settleRound}
+    \item \texttt{computes signed int256 payoffs across 8 Moore neighbors on 3x3 grid}
+    \item \texttt{emits FirmBankrupt when signed capital drops to or below 0}
+    \item \texttt{allows surviving players to withdrawCapital after settlement}
+    \item \texttt{restricts updateDurations to owner}
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\caption{Thống kê chi phí Gas từ \texttt{deployments/gas\_report.txt}}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Hợp đồng} & \textbf{Hàm / Triển khai} & \textbf{Min Gas} & \textbf{Max Gas} & \textbf{Avg Gas} \\
+\midrule
+\texttt{MockUSDC} & Deploy & -- & -- & 521,701 \\
+\texttt{MockUSDC} & \texttt{mint} & 51,285 & 68,409 & 53,007 \\
+\texttt{MockUSDC} & \texttt{approve} & 46,335 & 46,683 & 46,648 \\
+\texttt{HawkDoveArena} & Deploy & 2,085,215 & 2,085,227 & 2,085,226 \\
+\texttt{HawkDoveArena} & \texttt{joinSlot} & 93,818 & 93,892 & 93,872 \\
+\texttt{HawkDoveArena} & \texttt{commitStrategy} & 79,799 & 79,823 & 79,813 \\
+\texttt{HawkDoveArena} & \texttt{revealStrategy} & 46,175 & 66,299 & 52,369 \\
+\texttt{HawkDoveArena} & \texttt{settleRound} & 81,205 & 303,463 & 133,891 \\
+\texttt{HawkDoveArena} & \texttt{withdrawCapital} & -- & -- & 50,240 \\
+\texttt{HawkDoveArena} & \texttt{fundRewardPool} & -- & -- & 59,214 \\
+\texttt{HawkDoveArena} & \texttt{updateDurations} & -- & -- & 35,279 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Output Giai đoạn 4: Triển khai & Thực nghiệm On-chain trên Base Sepolia}
+% ==============================================================================
+
+\subsection{Thông số triển khai trên Base Sepolia (\texttt{deployments/base\_sepolia.json})}
+\begin{itemize}
+    \item \textbf{Mạng:} Base Sepolia (\texttt{chainId: 84532}), RPC \texttt{https://sepolia.base.org}.
+    \item \textbf{Ví Deployer:} \texttt{0x8695e79D515ab4392c5ae12250EeA49C7271C817}
+    \item \textbf{Địa chỉ \texttt{MockUSDC}:} \texttt{0xCF2bb46D7167D92e70230B57e232Cf5ae75530B6}\\
+    Tx deploy: \texttt{0x2be8916f771bce98db66be765358408c44c8eae04b65bb0ffa486f03861aca7c} (\texttt{GasUsed = 521,701})\\
+    Tx mint 10,000,000 mUSDC: \texttt{0xab4f64b355bb1bca6140e0634aa760db1ec4eaffd2d2b36e0df8ee97213fae5c} (\texttt{GasUsed = 68,409})
+    \item \textbf{Địa chỉ \texttt{HawkDoveArena}:} \texttt{0x31A0e2a86445a98DBFD05cE8393d16518C87dd96}\\
+    Tx deploy: \texttt{0x0980df16570966e661b898811cff4f93dac30f680362e9f5f93ec133f6da43b1} (\texttt{GasUsed = 2,085,227})\\
+    Tx \texttt{fundRewardPool} (1,000,000 mUSDC): \texttt{0x10fcfd6e96a510fcf7d1da0ec842d6d302812c5a2e19fcc3826354bc298a2d89} (\texttt{GasUsed = 59,214})
+\end{itemize}
+\textit{(Ghi chú: Bản triển khai thử nghiệm ban đầu trên Ethereum Sepolia \texttt{chainId: 11155111} cũng đã được ghi nhận tại \texttt{deployments/sepolia.json} với \texttt{MockUSDC} tại \texttt{0x68374Fb9C4A0b18c2cA688B4a1213421D116A0C5} và \texttt{HawkDoveArena} tại \texttt{0x5EBdCC4D359c9d6FF89Cf15a66D6113E2DeCF072}).}
+
+\subsection{Diễn biến các vòng đấu ghi nhận được (\texttt{deployments/round\_logs.json})}
+Phiên thực nghiệm trên Base Sepolia đã ghi nhận 9 vòng chốt sổ tự động qua \texttt{settleRound()} với sự tham gia của người chơi thật ở \texttt{Slot \#0} (\texttt{MID}) và 8 Bot AI ở \texttt{Slot \#1..\#8}:
+
+\begin{table}[h!]
+\centering
+\caption{Nhật ký các vòng thực nghiệm on-chain trên Base Sepolia}
+\begin{tabular}{@{}cccrrl@{}}
+\toprule
+\textbf{Vòng} & \textbf{Hawk ($H$)} & \textbf{Dove ($D$)} & \textbf{Phá sản} & \textbf{Gas Used (\texttt{settleRound})} & \textbf{Settle Tx Hash (rút gọn)} \\
+\midrule
+Round 1 & 0 & 0 & 0 & 103,706 & \texttt{0x67f8885afde9...7e438b} \\
+Round 4 & 4 & 5 & 0 & 303,463 & \texttt{0x880dcb7a2327...10886} \\
+Round 5 & 2 & 6 & 0 & 280,511 & \texttt{0x69fedfe70f86...ec7be3} \\
+Round 6 & 5 & 3 & 0 & 280,781 & \texttt{0x10ed2bdf56d7...0a40cd} \\
+Round 7 & 2 & 6 & 0 & 280,511 & \texttt{0x6169054b79a1...012c8} \\
+Round 8 & 5 & 3 & 0 & 280,781 & \texttt{0xa3ea105bb47f...13ad4} \\
+Round 9 & 4 & 4 & 0 & 280,691 & \texttt{0xe1ec5080db90...6fb53} \\
+Round 10 & 2 & 6 & 0 & 280,511 & \texttt{0xf11ae7717260...51faa} \\
+Round 11 & 6 & 2 & 0 & 280,871 & \texttt{0x9101675d6a3d...0250f} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Biến động vốn (\texttt{mUSDC} quy đổi USD) của 9 ô sau Vòng 11}
+
+\begin{table}[h!]
+\centering
+\caption{Số dư vốn các tác tử trên lưới $3 \times 3$ Base Sepolia sau Vòng 11}
+\begin{tabular}{@{}cllrrr@{}}
+\toprule
+\textbf{Slot} & \textbf{Vai trò} & \textbf{Tier} & \textbf{Vốn đầu $K_0$ (USD)} & \textbf{Vốn sau R11 (USD)} & \textbf{Chênh lệch $\Delta$ (USD)} \\
+\midrule
+\#0 & Người chơi & \texttt{MID} & 63,278.11 & 56,677.36 & $-6{,}600.75$ \\
+\#1 & Bot-DEX-1 & \texttt{SMALL} & 39,738.75 & 41,310.13 & $+1{,}571.38$ \\
+\#2 & Bot-DEX-2 & \texttt{MID} & 63,278.11 & 61,242.12 & $-2{,}035.99$ \\
+\#3 & Bot-DEX-3 & \texttt{MID} & 63,278.11 & 58,085.20 & $-5{,}192.91$ \\
+\#4 & Bot-DEX-4 & \texttt{LARGE} & 658,315.06 & 649,833.22 & $-8{,}481.84$ \\
+\#5 & Bot-DEX-5 & \texttt{SMALL} & 39,738.75 & 32,801.42 & $-6{,}937.33$ \\
+\#6 & Bot-DEX-6 & \texttt{MID} & 63,278.11 & 54,471.09 & $-8{,}807.02$ \\
+\#7 & Bot-DEX-7 & \texttt{MID} & 63,278.11 & 53,322.52 & $-9{,}955.59$ \\
+\#8 & Bot-DEX-8 & \texttt{LARGE} & 658,315.06 & 641,974.87 & $-16{,}340.19$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Nhận xét thực nghiệm:}
+\begin{itemize}
+    \item Tỷ lệ Diều hâu trên chuỗi qua các vòng dao động trong khoảng $25\% \text{--} 75\%$ ($2/8$ đến $6/8$ bot ở Vòng 5--11, và $4/9 = 44.44\%$ ở Vòng 4 có đầy đủ 9 ô), phản ánh động lực bắt chước cục bộ và sự đánh đổi giữa khai thác ngắn hạn (\texttt{HAWK}) với tổn thất xung đột ($-\$8{,}408.32$).
+    \item Chi phí gas thực tế của hàm \texttt{settleRound()} trên Base Sepolia ổn định ở mức $280{,}511 \text{--} 303{,}463$ gas (khớp với giới hạn trên $303{,}463$ gas trong báo cáo unit test cục bộ).
+    \item Sau 11 vòng, chưa có ô nào rơi vào trạng thái phá sản (\texttt{bankrupt = False}); trong đó \texttt{Slot \#5} (\texttt{SMALL}) giảm còn \$32,801.42 ($-17.46\%$ vốn ban đầu), thể hiện mức độ dễ tổn thương cao hơn của các sàn DEX quy mô nhỏ khi chiến tranh giá kéo dài.
+\end{itemize}
+
+\end{document}

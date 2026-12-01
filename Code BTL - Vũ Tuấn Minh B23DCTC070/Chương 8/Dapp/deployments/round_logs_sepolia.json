@@ -1,0 +1,1007 @@
+[
+  {
+    "round": 3,
+    "timestamp": 1795952547,
+    "settleTxHash": "0ae062f9fc8f7f99cc4dd8353beacac3a2cd2e86581dd5604f4e86dabbb119f4",
+    "gasUsed": 123607,
+    "hawkCount": 0,
+    "doveCount": 0,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [],
+      "reveals": [],
+      "joins": [
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "txHash": "7a2538fe7477f7acf0d87b42c887a245aff24adc095b161ff3c44d65f95125cf"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "txHash": "3cd05bb2bda15c76041bb8cccb1016dfd72f7f23943a8b808ba54682295bc521"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "txHash": "396a6ab6196a6724aebc64debbaf6336f6e1fc66abbd3801f3b99015c7da4964"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "txHash": "ca015bfe46cd10c83c69a3c3523bbea72144c97525397ed754801723675523b1"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "txHash": "77a78b086a650ee2235e005d0c083d13535f2b8a04ba05ce5ea06000a2e81012"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "txHash": "ca56b8b39de4d01d3ef372b68fd63f323f0374a9c4747c9fb24cd0689ec326d8"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "txHash": "bda25598dff799affab531cb73d16f8ccf3f4c306faee3d03edf8716ed49b668"
+        },
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "txHash": "d62c5fa72fa5c4dd680160fbd1dd01855ed18a7fc7f29f8bbb58e695a079f06b"
+        }
+      ],
+      "settle_tx": "0ae062f9fc8f7f99cc4dd8353beacac3a2cd2e86581dd5604f4e86dabbb119f4"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 658315.057716,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 63278.109253,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 63278.109253,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 658315.057716,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 63278.109253,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 63278.109253,
+        "bankrupt": false
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "timestamp": 1795952811,
+    "settleTxHash": "8bd018a2449af6cef221677b000a58050f8d747711aa0be928ad111969a65b1e",
+    "gasUsed": 354085,
+    "hawkCount": 3,
+    "doveCount": 5,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 1,
+          "txHash": "437e120223d97cce71b6bcbe05c9eec720147813731d4e00cd2cd7fedf5fca69"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "058e73f999ac633a54923d28827886643489ae533fab795a5e884407a9b31490"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "dd3c1bf3b426559e91ec822e43ece3737884a1b5172fa094529250ae973d0302"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 0,
+          "txHash": "4c4bde9f9acd02c9e95b07827220fe86418e61e2d7a8fd12c0bf876904688d58"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "d0f24ea92f30d123ee8cc2209204853d05e01fb5ba7f271ac51bc1e950f7b5d8"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "213b9b804e5c855d2c0a1ce83de75f5a78e8098e7861d6b89917ae44a8e55231"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "a502dc35450bf6068da7f3b390d4f4c881d20c3f912c400811c21f95d5cf0f6a"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "08a8f4975c01b2d2a617732581f126ac78dfb62282778f4d6181094190b1f64f"
+        }
+      ],
+      "reveals": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 1,
+          "txHash": "089fc8d779723f767bbe271ccdbe5238a3a7271aba363fac4e2090b6795391b8"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "c351ff352f614daca4551ed7601672a791bd2186ba7763af5d39c8a55ee3bfe1"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "6ba13a8b8f6e4a3066be08be2d4e5fa9aabd3396d74800e7b43d661ba8247542"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 0,
+          "txHash": "d03c3020da8de2e642635b97452fba06360d8efac0c12ea10c672621e6164f16"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "6aab03dfb7df6b3e60da3a1ae6baf1908506c342176a86069bb20b6732009635"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "6cfb5134a8221d6c519293fc6016ca793a8331479f6a5ebd90f770cb28eeede9"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "9cdb652dad78acacc417ef1d53b7b4740f13401fd8412625629bb7ecc95af366"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "1b04ab4c94f1f0c8bdaed66d54bce0934e7d139ceed65d9f41d3dbf733f623cd"
+        }
+      ],
+      "joins": [],
+      "settle_tx": "8bd018a2449af6cef221677b000a58050f8d747711aa0be928ad111969a65b1e"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 658093.204216,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 39516.8955,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 64150.318777,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 64150.318777,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 659187.26724,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 40610.958524,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 63056.255753,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 64150.318777,
+        "bankrupt": false
+      }
+    ]
+  },
+  {
+    "round": 5,
+    "timestamp": 1795953087,
+    "settleTxHash": "234ac60320db70f3fcefc6ec5165358cd96128ad642f3b4a8e3ab4c3a1aced9b",
+    "gasUsed": 353995,
+    "hawkCount": 2,
+    "doveCount": 6,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "e4fe785aa23f097bfe899a548a6a1b47aef344efbc06ee29edd4df2943511c88"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "d1729945d2e2522f4570bff9fbf576d013b79f70be35f4a9610098df5305bc3d"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "7bb6739c7c87bf10b351497baffa87c1e024d570060aeb583097dcf155ed5e3f"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 0,
+          "txHash": "c17aaeca0a7c0da75cfbd337ed6df8c891e6818b9f6ff8845d300830ee610b5e"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "2f468bf17f165d1284e6c14d1058f0f381bb5d1d0b80e56afddaa044daa3c9de"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "cc3dbbf558b5a2a65b3a01bec67e96518623e10c13acfdd806fdb1ac794c8d9b"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "99ff8be75ac82ca4c341a4d514a05167966307dadc5df8a977b5b59640359743"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "8224022f77fc9ef612dea01dcea019796e1d906edf9d2f329b1377f4dc5c38f4"
+        }
+      ],
+      "reveals": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "1155e583ec9bbe7052063340b7f54276cccbd19ddc89804a71bbd40f47cbf0b6"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "a19fc1e378106c90795c4ac68a3a80f3374c1806af04aea5a62a92afc59b82f6"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "1962ec616a1b820126d021233df1b6e7d71ecb2cead37c0e2c38665855b311f3"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 0,
+          "txHash": "f9db3fafd8b63c6c727f1b5ebbdc1eb084d7ef1e467460bf5c1e6a7081a7b352"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "c484ecf1ea0d3009983b5affd7a7e440e4c691bb6f8149c8613b4cd9f2d6d410"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "cef26a1da5fbec588ca149964e6bfa6d2f912010a2fa53baf46b5e2f6cdec1d7"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "e0b01a53835dc8464194abb6ad02333a29a29374ed566188ed7daa4b60b2bf4d"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "5320db9b3d443cdb009955b73fb4e4fa6a6345184800dd864e82f51d18030fbf"
+        }
+      ],
+      "joins": [],
+      "settle_tx": "234ac60320db70f3fcefc6ec5165358cd96128ad642f3b4a8e3ab4c3a1aced9b"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 659183.466121,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 40932.335416,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 65240.580682,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 65240.580682,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 660277.529145,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 41701.220429,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 64471.695669,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 65240.580682,
+        "bankrupt": false
+      }
+    ]
+  },
+  {
+    "round": 6,
+    "timestamp": 1795953364,
+    "settleTxHash": "1addd5c17a2d6e19679fb9c39ee70c258eeb0027fff86a570882ecea0acfe397",
+    "gasUsed": 354355,
+    "hawkCount": 6,
+    "doveCount": 2,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "4492eb32928967337bbfae3b7e25dff78ea2eaaea33e499ac45f8fdaf87a0798"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "a38d4043551db7beab67f84b69c74d4d32f6c3bedc9deb9827537e8a84acbb66"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 1,
+          "txHash": "1acaa7036fde59775270355a16a4265af56c31dfd79b6ae4848682bc1d62fe51"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "0a58767c4fc3994d84b92c88726f177a9d000ed4cd1b969952f83a06b10bf19f"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 1,
+          "txHash": "c116e01447cbe2cd9a90a2777aa127639eefc2c60c539bcd585a9f4feb0966a8"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 1,
+          "txHash": "9bdb77f6f41c914a28354a016dec72137c4aaa796ee484bd85ee8ac563cea25d"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "dc252ed804d5405b25efbb05bb1235dd9796819a5b0b91c70c096c54dd2c4f7b"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "ff108de369fed86fc6c49dee5b9768cea44439516f5b65bf4d0d6eb01951c991"
+        }
+      ],
+      "reveals": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "67c60906dc7807286a6231996daa59725c0df9b1eded2a2068e93131f76476d1"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "e0ed4067b92fe7ba353c7db201cabcd2043e3fb69a0004f6847785b96aebc4f3"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 1,
+          "txHash": "da0161f3e8b5474295d5a80c06906d0c608bfe5837206f6bb739b2f178f5e201"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "bf41e95e8db06b88a1baf5e7a295b5296f1624e9c25a5376f39c04d24e5e56b0"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 1,
+          "txHash": "d57395eaa6cd40a1aea07778482db437ac0a6d421e44fc31b62013ba8c5af4f9"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 1,
+          "txHash": "dfa494e01b1a89dfa97d21710299fac2735be449ae9e107b1a4b4b3cb7a16f42"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 1,
+          "txHash": "f23651dfccbad4b9137d6c3b7a67f44142906922581dcfec710102d0f3a1d9c7"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "92730ad7dc4e3a2c50bbef63e6610cac8f168b778a10b59134c2c5d370d98e17"
+        }
+      ],
+      "joins": [],
+      "settle_tx": "1addd5c17a2d6e19679fb9c39ee70c258eeb0027fff86a570882ecea0acfe397"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 659401.518502,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 35798.601667,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 60106.846933,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 60106.846933,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 655143.795396,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 36567.48668,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 59337.96192,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 65458.633063,
+        "bankrupt": false
+      }
+    ]
+  },
+  {
+    "round": 7,
+    "timestamp": 1795953627,
+    "settleTxHash": "5f11c2552e5f6548d7101a9058246b90fa315aa8d945649ac98e5b5bba966157",
+    "gasUsed": 315340,
+    "hawkCount": 7,
+    "doveCount": 1,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "94e6c60e8bb4b26d8b86114440ac4aa9f1bba1c6ff0cf40b591f039a05adb970"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "88ab13b60c2e5a3b50f4bc7348f753b65014248f85b8b43a8d0e516ddfd84a97"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 1,
+          "txHash": "5177c0784808f71209938e9ea1a6525d1fd6fffd006db41788fcdcbd2d202e9b"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "c490bc3646810e2fb8b3ad651dac0d199683ab411f0ddc6a0f84111830fcde75"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 1,
+          "txHash": "d3e62bb57068a682af7d70971e4b32efe4a4520971433b2aa5d3f77406f739c7"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 1,
+          "txHash": "401d6ec691beec914e604191fac7d8aecb0e0fcefd918d7d18d6a69cd804679c"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 0,
+          "txHash": "cb9f0622736ba1f9ad3860b3e4064a7d5ae935d9cf6342e6a682bdc1c53d8a4d"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "7f2a2a37c1191d0bea01a6ae410ee21e086378212f42e477a526469be13362d8"
+        }
+      ],
+      "reveals": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "97f69f6207d481c106709e0c8d596fc7949b2e4f1999ba00d7145ff3e2035236"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "22c67377b68467c17467c5bd7d752d48bc6bfcf6615d821a10a1780d1bd7dba7"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 1,
+          "txHash": "1c8c3bf2c53f9d01d13caaed4c02334708050ecec1bb2d92119e6cb3ef43cdce"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "6f50e7aedfa0408178edbbfd643447f3789de260a5cb514061df3d14b9d82505"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 1,
+          "txHash": "8599e7c78be4f869670f4a8bc042435cc8e01aabed04ed078d8089d7567bad8b"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 1,
+          "txHash": "3035343e3b241b7edab29df34c68e6958a0a6b16a05c2f3444e027314a6df637"
+        }
+      ],
+      "joins": [],
+      "settle_tx": "5f11c2552e5f6548d7101a9058246b90fa315aa8d945649ac98e5b5bba966157"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 659401.518502,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 29027.574501,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 53335.819767,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 53335.819767,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 648372.76823,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 29796.459514,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 50929.641337,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 57050.31248,
+        "bankrupt": false
+      }
+    ]
+  },
+  {
+    "round": 8,
+    "timestamp": 1795953906,
+    "settleTxHash": "f3420d02d50bc7910c5406854f8f1e5f17f9117bc7d922777bc4e26ea8f79b7c",
+    "gasUsed": 353995,
+    "hawkCount": 2,
+    "doveCount": 6,
+    "bankruptCount": 0,
+    "bankruptEvents": [],
+    "transactions": {
+      "commits": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "2e369bc6d3a14366c283bf6bf6459fe5122b845b2ebf6d50428688308ee6d133"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "9cacc86d2c7a5562f45d0f2b0fb0b5cecfc72935409c37f0d98d8346ebfb30e2"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "d1ecbdca1f4e6db29fd8f1a60ef5dc2e172b1bf489b48ec9710308e1b663258f"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "90d06f3538c860c25fd8db2f72a3004c1624cb2fd17a1c8242b2bb28e6a9039d"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "57809ad3dbaddca3cccb7ca7a2faf535e102bed533da9c7b82f098ff1143fa3f"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "7af9c5265279e8fdcc68a9cd5bcf87c0c1263c78fa5bc3bce005d7787a02fb19"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 0,
+          "txHash": "0ecdd4ffc3d123cb067297df5b1a94b72ed873bc308d2cfc1bf3a0dd423faba6"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "894254aaaae06f8c41fe8a44381d8122f70a9ffd92c9af2e1135e75a7b44abb7"
+        }
+      ],
+      "reveals": [
+        {
+          "bot": "Bot-DEX-8",
+          "slotId": 0,
+          "strategy": 0,
+          "txHash": "fcecd5e4ea88cd9b5db5a7519ac8d3cdc1811d349e3d1926ad2d8152aa47df65"
+        },
+        {
+          "bot": "Bot-DEX-1",
+          "slotId": 1,
+          "strategy": 1,
+          "txHash": "ea8f2d1bdb2f0c02ad9e2572434f526972da9a279755b921a7e21695fabd5a63"
+        },
+        {
+          "bot": "Bot-DEX-2",
+          "slotId": 2,
+          "strategy": 0,
+          "txHash": "79802ef7a5b696a8623b00336f7e90aa33b4e5f56af738f98477799de65a373a"
+        },
+        {
+          "bot": "Bot-DEX-3",
+          "slotId": 3,
+          "strategy": 1,
+          "txHash": "9f695211f5e3b02d2ae3c95bf37d58ca53a17d30b318d88a4245206cbefe79c3"
+        },
+        {
+          "bot": "Bot-DEX-4",
+          "slotId": 5,
+          "strategy": 0,
+          "txHash": "d31d0c122bd81ba5ee098b6f7443d6f3bbc2d1be0979f6c2c45c342ae1896ffa"
+        },
+        {
+          "bot": "Bot-DEX-5",
+          "slotId": 6,
+          "strategy": 0,
+          "txHash": "786a22b7a269da59b70a613133a4d03783e25f450ed4d9f8e9b1eeeb1a21a33c"
+        },
+        {
+          "bot": "Bot-DEX-6",
+          "slotId": 7,
+          "strategy": 0,
+          "txHash": "a49a59f9592577def1f7eec373ca33dabf128a3a701c987a5e7107688db28918"
+        },
+        {
+          "bot": "Bot-DEX-7",
+          "slotId": 8,
+          "strategy": 0,
+          "txHash": "07b87eaa37a2007e7210e9e270e0c44f03a1f2d8f0a02bab8d10d579c20f4463"
+        }
+      ],
+      "joins": [],
+      "settle_tx": "f3420d02d50bc7910c5406854f8f1e5f17f9117bc7d922777bc4e26ea8f79b7c"
+    },
+    "slotsAfterRound": [
+      {
+        "slotId": 0,
+        "player": "0xDF69D9C3c109d3e1e918b6e5C4Bd608E73Fd63CB",
+        "tier": 2,
+        "capitalUSD": 660491.780407,
+        "bankrupt": false
+      },
+      {
+        "slotId": 1,
+        "player": "0x49bA93954B8ed0A1aC1A6Fa71ffbb6DFEA0b8f21",
+        "tier": 0,
+        "capitalUSD": 30443.014417,
+        "bankrupt": false
+      },
+      {
+        "slotId": 2,
+        "player": "0x97A0905db63F69B30C065F18b29189d6fE2826AD",
+        "tier": 1,
+        "capitalUSD": 54426.081672,
+        "bankrupt": false
+      },
+      {
+        "slotId": 3,
+        "player": "0xD3ac1304ddD80F21111F4E6aA4f808F28b670131",
+        "tier": 1,
+        "capitalUSD": 54751.259683,
+        "bankrupt": false
+      },
+      {
+        "slotId": 4,
+        "player": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+        "tier": 0,
+        "capitalUSD": 39738.749,
+        "bankrupt": false
+      },
+      {
+        "slotId": 5,
+        "player": "0x6cbDB1126fa42723cC3D31a355dAF82921AD50c4",
+        "tier": 2,
+        "capitalUSD": 649463.030135,
+        "bankrupt": false
+      },
+      {
+        "slotId": 6,
+        "player": "0x2F0c7094d68005a7B1ff9FB42C791bA96dC3b54f",
+        "tier": 0,
+        "capitalUSD": 30886.721419,
+        "bankrupt": false
+      },
+      {
+        "slotId": 7,
+        "player": "0xe6946BC9B2e7621037C50bF6CBe7977D0D15D4d1",
+        "tier": 1,
+        "capitalUSD": 52019.903242,
+        "bankrupt": false
+      },
+      {
+        "slotId": 8,
+        "player": "0x7a118A00806251A8884c569199c34CB458430df2",
+        "tier": 1,
+        "capitalUSD": 58140.574385,
+        "bankrupt": false
+      }
+    ]
+  }
+]

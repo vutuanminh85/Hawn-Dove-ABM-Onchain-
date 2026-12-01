@@ -1,0 +1,24 @@
+# Archives & large binary bundles
+*.zip
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & local environment configs
+.env
+.env.local
+.env.*.local
+**/bot_secrets.json
+**/bot_wallets.json
+
+# Node.js / Hardhat / Foundry / Next.js build artifacts
+node_modules/
+**/node_modules/
+**/.next/
+**/artifacts/
+**/cache/
+**/out/
+**/broadcast/
+*.tsbuildinfo

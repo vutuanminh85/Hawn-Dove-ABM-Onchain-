@@ -1,0 +1,17 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x8695e79D515ab4392c5ae12250EeA49C7271C817",
+  "mockUSDC": "0x68374Fb9C4A0b18c2cA688B4a1213421D116A0C5",
+  "mockUSDCDeployTxHash": "0x851772d8630e0b5cff0558aa41bb3be5900d30071ce53ba158b9907b509c1158",
+  "mockUSDCDeployGasUsed": "3414287",
+  "mintTxHash": "0xa1084eb477d80713edd5140a3d53b10109afa31ec353d7c14b6754e3b2fd580e",
+  "mintGasUsed": "238449",
+  "hawkDoveArena": "0x5EBdCC4D359c9d6FF89Cf15a66D6113E2DeCF072",
+  "hawkDoveArenaDeployTxHash": "0x13ba908055943adf1672862d9b28992e5c1b77f5f9bdef591f49dd1832f34e14",
+  "hawkDoveArenaDeployGasUsed": "13892855",
+  "fundRewardPoolTxHash": "0x71af26267d2b2a3444b206c84d7b14100d621140ebe1330940c3e107ff593dfd",
+  "fundRewardPoolGasUsed": "149218",
+  "commitDuration": 120,
+  "revealDuration": 120
+}

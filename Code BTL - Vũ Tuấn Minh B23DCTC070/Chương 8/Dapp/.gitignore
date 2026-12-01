@@ -1,0 +1,10 @@
+node_modules/
+out/
+cache/
+artifacts/
+broadcast/
+.env
+bot_service/bot_wallets.json
+bot_service/bot_secrets.json
+frontend/.next/
+frontend/node_modules/

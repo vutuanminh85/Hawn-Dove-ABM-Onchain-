@@ -1,0 +1,31 @@
+{
+  "source": "DefiLlama Public API (Real USD - Method 2)",
+  "sample_size": 100,
+  "token_symbol": "mUSDC",
+  "token_decimals": 6,
+  "p_empirical_hawk": 0.45,
+  "usd_values": {
+    "V_daily_fees_usd": 3052.73,
+    "C_conflict_cost_usd": 6783.85,
+    "u_HH_usd": -1865.56,
+    "u_HD_usd": 3052.73,
+    "u_DH_usd": 0.0,
+    "u_DD_usd": 1526.37,
+    "tier_initial_capital_usd": {
+      "Small_Bottom25": 20530.6,
+      "Mid_50": 63285.85,
+      "Large_Top25": 656854.06
+    }
+  },
+  "solidity_constructor_args": {
+    "V_units": 3052733333,
+    "C_units": 6783851852,
+    "u_HH_units": -1865559259,
+    "u_HD_units": 3052733333,
+    "u_DH_units": 0,
+    "u_DD_units": 1526366667,
+    "k0_small_units": 20530598166,
+    "k0_mid_units": 63285854693,
+    "k0_large_units": 656854055897
+  }
+}
