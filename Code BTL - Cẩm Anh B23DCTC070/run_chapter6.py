@@ -8,6 +8,7 @@ of KB1_Baseline for Stata (outputs/panel_agent_80k_stata.csv).
 
 from __future__ import annotations
 
+import argparse
 import os
 import warnings
 from typing import Any
@@ -30,6 +31,7 @@ from model import PriceWarModel
 
 
 DATA_PATH = os.path.join("data", "Data_Olist_CosmeticsBeauty_400_Clean2.xlsx")
+BCTC_PATH = os.path.join("data", "Data_BCTC_25Ma_16Quy_Clean_v2.xlsx")
 OUT_DIR = "outputs"
 N_RUNS = 30
 N_STEPS = 200
@@ -45,13 +47,92 @@ TIER_LABELS_VI = {
 
 
 def load_calibration_and_data(excel_path: str) -> tuple[dict[str, float], pd.DataFrame, pd.DataFrame]:
-    """Load calibration parameters, 400 sellers, and bootstrap pool from Excel."""
+    """Load calibration parameters, 400 sellers, and bootstrap pool from Olist Excel."""
     xl = pd.ExcelFile(excel_path)
     calib_df = pd.read_excel(xl, sheet_name="Calibration_Summary")
     calib = dict(zip(calib_df["Metric"], calib_df["Value"]))
     sellers_df = pd.read_excel(xl, sheet_name="Clean_400_Sellers")
     bootstrap_df = pd.read_excel(xl, sheet_name="Mechanism3_Bootstrap_Pool")
     return calib, sellers_df, bootstrap_df
+
+
+def load_and_verify_bctc_calibration(
+    bctc_path: str,
+    calib: dict[str, float],
+    sellers_df: pd.DataFrame,
+) -> dict[str, Any]:
+    """Load BCTC dataset and cross-verify endurance_cycles, C > V > 0, and K0_recalc against Olist."""
+    bctc_xl = pd.ExcelFile(bctc_path)
+    bctc_clean = pd.read_excel(bctc_xl, sheet_name="Clean_Data")
+    bctc_sector = pd.read_excel(bctc_xl, sheet_name="Sector_Summary")
+    bctc_val = pd.read_excel(bctc_xl, sheet_name="Validation_Report")
+
+    n_tickers = int(bctc_clean["Ticker"].nunique())
+    n_obs = int(len(bctc_clean))
+    gross_margin_v = float(bctc_clean["GrossMargin_V"].mean())
+    cost_pressure_mean = float(bctc_clean["CostPressure"].mean())
+
+    ict_2023_mwg_frt = bctc_clean[
+        (bctc_clean["Ticker"].isin(["MWG", "FRT"])) & (bctc_clean["Year"] == 2023)
+    ]
+    ict_2023_peak_cp = float(ict_2023_mwg_frt["CostPressure"].mean())
+    kdc_max_cp = float(bctc_clean.loc[bctc_clean["Ticker"] == "KDC", "CostPressure"].max())
+    ctf_max_cp = float(bctc_clean.loc[bctc_clean["Ticker"] == "CTF", "CostPressure"].max())
+
+    k0_bctc_median = float(bctc_clean["CapitalBuffer_K0"].median())
+    endurance_cycles = int(round(k0_bctc_median))
+
+    V = float(calib["V_calibrated"])
+    p_emp_25 = float((sellers_df["Strategy_Hawk"] == 1).mean())
+    p_emp_30 = float((sellers_df["Strategy_Hawk_30"] == 1).mean())
+    c25_exact = V / p_emp_25
+    c30_exact = V / p_emp_30
+    c25_cal = float(calib["C_calibrated_25"])
+    c30_cal = float(calib["C_calibrated_30"])
+
+    # Recalculate K0 from BCTC endurance_cycles and Olist Rel_Scale_Winsor
+    k0_recalc = sellers_df["Rel_Scale_Winsor"] * endurance_cycles * (c25_exact / 2.0)
+    k0_max_abs_diff = float(np.abs(k0_recalc - sellers_df["Initial_Capital_K0"]).max())
+    k0_median_recalc = float(k0_recalc.median())
+    k0_mean_recalc = float(k0_recalc.mean())
+
+    if not (c25_cal > V > 0.0 and c30_cal > V > 0.0):
+        raise ValueError(f"Invalid Hawk-Dove parameters: C25={c25_cal}, C30={c30_cal}, V={V}")
+    if k0_max_abs_diff >= 1e-4:
+        raise ValueError(f"K0 recalculation mismatch: max abs diff = {k0_max_abs_diff:.6e}")
+
+    summary = {
+        "n_tickers": n_tickers,
+        "n_obs": n_obs,
+        "gross_margin_v": gross_margin_v,
+        "cost_pressure_mean": cost_pressure_mean,
+        "ict_2023_peak_cp": ict_2023_peak_cp,
+        "kdc_max_cp": kdc_max_cp,
+        "ctf_max_cp": ctf_max_cp,
+        "capital_buffer_k0_median": k0_bctc_median,
+        "endurance_cycles": endurance_cycles,
+        "V": V,
+        "p_emp_25": p_emp_25,
+        "p_emp_30": p_emp_30,
+        "C25_exact": c25_exact,
+        "C30_exact": c30_exact,
+        "C25_cal": c25_cal,
+        "C30_cal": c30_cal,
+        "k0_recalc_median": k0_median_recalc,
+        "k0_recalc_mean": k0_mean_recalc,
+        "k0_max_abs_diff": k0_max_abs_diff,
+        "bctc_sector": bctc_sector,
+        "bctc_validation": bctc_val,
+    }
+    print(
+        f"[BCTC + Olist Calibration Verified] "
+        f"Tickers={n_tickers}, Obs={n_obs}, GM_V={gross_margin_v*100:.2f}%, "
+        f"CP_mean={cost_pressure_mean*100:.2f}%, ICT2023(MWG/FRT)={ict_2023_peak_cp*100:.2f}%, "
+        f"K0_buf_med={k0_bctc_median:.4f} -> endurance_cycles={endurance_cycles} | "
+        f"K0_recalc max_diff={k0_max_abs_diff:.2e} (med={k0_median_recalc:.4f}, mean={k0_mean_recalc:.4f})",
+        flush=True,
+    )
+    return summary
 
 
 def build_scenarios(calib: dict[str, float]) -> list[dict[str, Any]]:
@@ -518,8 +599,8 @@ def compute_table6_4(results: dict[str, dict[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def export_stata_panel(kb1: dict[str, Any], out_path: str) -> pd.DataFrame:
-    """Export 80,000-row raw micro panel from Run 1 of KB1_Baseline for Stata."""
+def build_stata_panel_df(kb1: dict[str, Any]) -> pd.DataFrame:
+    """Build 80,000-row raw micro panel DataFrame from Run 1 of KB1_Baseline for Stata."""
     adf = kb1["run1_extras"]["agent_df"].copy()
 
     # Keep only the 9 raw columns (no precomputed log or tier dummy variables)
@@ -536,7 +617,12 @@ def export_stata_panel(kb1: dict[str, Any], out_path: str) -> pd.DataFrame:
             "bankrupt": adf["bankrupt"].astype(int),
         }
     )
-    panel = panel.sort_values(["agent_id", "step"]).reset_index(drop=True)
+    return panel.sort_values(["agent_id", "step"]).reset_index(drop=True)
+
+
+def export_stata_panel(kb1: dict[str, Any], out_path: str) -> pd.DataFrame:
+    """Export 80,000-row raw micro panel from Run 1 of KB1_Baseline to CSV for Stata."""
+    panel = build_stata_panel_df(kb1)
     panel.to_csv(out_path, index=False)
     return panel
 
@@ -974,9 +1060,58 @@ def plot_fig6_4(table6_4: pd.DataFrame, out_path: str) -> None:
     plt.close(fig)
 
 
+def verify_pipeline_without_overwrite(
+    calib: dict[str, float],
+    sellers_df: pd.DataFrame,
+    bootstrap_df: pd.DataFrame,
+) -> None:
+    """Verify Run 1 (KB1_Baseline, seed=42) reproduces existing outputs/panel_agent_80k_stata.csv identically."""
+    cfg = build_scenarios(calib)[0]
+    model = PriceWarModel(
+        sellers_df=sellers_df,
+        bootstrap_df=bootstrap_df,
+        V=cfg["V"],
+        C=cfg["C"],
+        lam=cfg["lam"],
+        mu=cfg["mu"],
+        capital_scale=cfg["capital_scale"],
+        strategy_col=cfg["strategy_col"],
+        seed=BASE_SEED,
+        collect_agent_data=True,
+    )
+    for _ in range(N_STEPS):
+        model.step()
+
+    kb1_stub = {"run1_extras": {"agent_df": model.datacollector.get_agent_vars_dataframe().reset_index()}}
+    panel_new = build_stata_panel_df(kb1_stub)
+    stata_path = os.path.join(OUT_DIR, "panel_agent_80k_stata.csv")
+    panel_disk = pd.read_csv(stata_path)
+
+    pd.testing.assert_frame_equal(panel_new, panel_disk, check_exact=False, atol=1e-12, rtol=1e-12)
+    print(
+        f"[Verify-Only OK] In-memory Run 1 (80,000 rows) matches '{stata_path}' identically "
+        f"(no files modified).",
+        flush=True,
+    )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run Chapter 6 Web2 ABM pipeline (BCTC + Olist + Mesa 3.x).")
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Run BCTC+Olist calibration verification and Run 1 consistency check without overwriting outputs.",
+    )
+    args = parser.parse_args()
+
     os.makedirs(OUT_DIR, exist_ok=True)
     calib, sellers_df, bootstrap_df = load_calibration_and_data(DATA_PATH)
+    load_and_verify_bctc_calibration(BCTC_PATH, calib, sellers_df)
+
+    if args.verify_only:
+        verify_pipeline_without_overwrite(calib, sellers_df, bootstrap_df)
+        return
+
     scenarios = build_scenarios(calib)
 
     results: dict[str, dict[str, Any]] = {}
